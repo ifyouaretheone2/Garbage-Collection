@@ -20,7 +20,17 @@ async function writeData(data) {
 }
 
 function createId(prefix, list) {
-  const next = list.length + 1;
+  let maxNum = 0;
+  for (const item of list) {
+    if (item.id && item.id.startsWith(prefix)) {
+      const numStr = item.id.slice(prefix.length);
+      const num = parseInt(numStr, 10);
+      if (!isNaN(num) && num > maxNum) {
+        maxNum = num;
+      }
+    }
+  }
+  const next = maxNum + 1;
   return `${prefix}${String(next).padStart(3, "0")}`;
 }
 
@@ -35,8 +45,27 @@ function validateWeight(weight) {
 }
 
 function validateDate(dateStr) {
+  if (!dateStr) return false;
+  
+  const ymdMatch = dateStr.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+  if (ymdMatch) {
+    const year = parseInt(ymdMatch[1], 10);
+    const month = parseInt(ymdMatch[2], 10);
+    const day = parseInt(ymdMatch[3], 10);
+    
+    const date = new Date(year, month - 1, day);
+    return (
+      date.getFullYear() === year &&
+      date.getMonth() === month - 1 &&
+      date.getDate() === day
+    );
+  }
+  
   const date = new Date(dateStr);
-  return date instanceof Date && !isNaN(date);
+  if (isNaN(date.getTime())) {
+    return false;
+  }
+  return true;
 }
 
 function isValidDateRange(startDate, endDate) {
