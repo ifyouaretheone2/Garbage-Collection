@@ -1,0 +1,34 @@
+{
+  "households": [
+    {
+      "id": "H001",
+      "name": "1栋-101",
+      "owner": "张女士",
+      "phone": "13800001111"
+    },
+    {
+      "id": "H002",
+      "name": "2栋-302",
+      "owner": "李先生",
+      "phone": "13900002222"
+    }
+  ],
+  "dropoffs": [
+    {
+      "id": "D001",
+      "householdId": "H001",
+      "category": "可回收物",
+      "weight": 2.5,
+      "createdAt": "2026-04-24T09:30:00.000Z"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "T001",
+      "title": "小区A点位集中清运",
+      "scheduledDate": "2026-04-26",
+      "status": "待处理",
+      "assignee": "王师傅"
+    }
+  ]
+}
